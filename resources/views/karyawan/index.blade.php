@@ -1,161 +1,210 @@
 @extends('layouts.admin.tabler')
 @section('content')
-<div class="row g-2 align-items-center">
-              <div class="col">
-                <!-- Page pre-title -->
+<div class="page-header d-print-none">
+    <div class="container-xl">
+        <div class="row g-2 align-items-center">
+            <div class="col">
                 <h2 class="page-title">
-                  Data Karyawan
+                    Data Mahasiswa
                 </h2>
-              </div>
-              <!-- Page title actions -->
-              <div class="col-auto ms-auto d-print-none">
+            </div>
+            <div class="col-auto ms-auto d-print-none">
                 <div class="btn-list">
-                </div>
-                <div class="col-12">
-                    <a href="#" class="btn btn-primary" id="tambahkaryawan">
-                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-plus"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 5l0 14" /><path d="M5 12l14 0" /></svg>
-                        Tambah
+                    <a href="#" class="btn btn-primary d-none d-sm-inline-block" id="tambahkaryawan">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M12 5l0 14"></path><path d="M5 12l14 0"></path></svg>
+                        Tambah Data
                     </a>
                 </div>
-              </div>
             </div>
-<div class="col-12">
-  <form action="/karyawan" method="GET">
-    <div class="row">
-      <div class="col-6">
-        <div class="form-group">
-          <input type="text" name="nik" class="form-control" value="{{ Request('nik') }}" placeholder="NIK">
         </div>
+    </div>
+</div>
+
+<div class="page-body">
+    <div class="container-xl">
         <div class="row">
-        <div class="col-8">
-          <div class="form-group">
-            <button type="submit" class="btn btn-primary">
-            <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg>
-            </button>
-          </div>
+            <div class="col-12">
+                @if (Session::get('success'))
+                    <div class="alert alert-success">
+                        {{ Session::get('success') }}
+                    </div>
+                @endif
+                @if (Session::get('error'))
+                    <div class="alert alert-danger">
+                        {{ Session::get('error') }}
+                    </div>
+                @endif
+            </div>
         </div>
+        
+        <div class="card mt-2">
+            <div class="table-responsive">
+                <table class="table table-vcenter card-table table-striped">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>NIM</th>
+                            <th>Nama</th>
+                            <th>TTL</th>
+                            <th>Prodi</th>
+                            <th>Angkatan</th>
+                            <th>Posisi</th>
+                            <th>Kaki</th>
+                            <th>No. Punggung</th>
+                            <th>Email</th>
+                            <th>Alamat</th>
+                            <th>Telepon</th>
+                            <th class="w-1">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if($karyawan->count() > 0)
+                            @foreach ($karyawan as $d)
+                            <tr>
+                                {{-- Nomor urut tetap sinkron dengan pagination --}}
+                                <td>{{ $loop->iteration + $karyawan->firstItem() - 1 }}</td>
+                                <td class="text-muted">{{ $d->nim }}</td>
+                                <td class="font-weight-medium">{{ $d->nama }}</td>
+                                <td>{{ $d->ttl }}</td>
+                                <td>{{ $d->prodi }}</td>
+                                <td>{{ $d->angkatan }}</td>
+                                <td>{{ $d->posisi }}</td>
+                                <td>{{ $d->kaki_kuat }}</td>
+                                <td>
+                                    <span class="badge bg-blue-lt">#{{ $d->no_punggung }}</span>
+                                </td>
+                                <td>{{ $d->email }}</td>
+                                <td>{{ Str::limit($d->alamat, 20) }}</td>
+                                <td>{{ $d->telepon }}</td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <a href="#" class="btn btn-primary btn-icon btn-sm edit" nim="{{ $d->nim }}">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"></path><path d="M13.5 6.5l4 4"></path></svg>
+                                        </a>
+                                        <form action="/karyawan/{{ $d->nim }}/delete" method="POST">
+                                            @csrf
+                                            <a class="btn btn-danger btn-icon btn-sm delete-confirm">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M4 7l16 0"></path><path d="M10 11l0 6"></path><path d="M14 11l0 6"></path><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12"></path><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3"></path></svg>
+                                            </a>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            @endforeach
+                        @else
+                            <tr>
+                                <td colspan="13" class="text-center">Data tidak ditemukan</td>
+                            </tr>
+                        @endif
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer d-flex align-items-center">
+                {{ $karyawan->links() }}
+            </div>
         </div>
-      </div>
     </div>
-  </form>
-                <div class="card">
-                  <div class="table-responsive">
-                    <table class="table table-vcenter card-table table-striped">
-                      <thead>
-                        <tr>
-                          <th>No</th>
-                          <th>NIK</th>
-                          <th>Nama</th>
-                          <th>Jabatan</th>
-                          <th>Telepon</th>
-                          <th>Departemen</th>
-                          <th class="w-1"></th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        @foreach ($karyawan as $d)
-                        <tr>
-                          <td>{{ $loop->iteration + $karyawan->firstItem() -1 }}</td>
-                          <td class="text-secondary">{{ $d->nik }}</td>
-                          <td class="text-secondary">{{ $d->nama }}</td>
-                          <td class="text-secondary">{{ $d->jabatan }}</td>
-                          <td class="text-secondary">{{ $d->telepon }}</td>
-                          <td class="text-secondary">{{ $d->kode_dept }}</td>
-                          <td>
-                            <a href="#" class="edit" nik="{{ $d->nik }}">Edit</a>
-                            <form action="/karyawan/{{ $d->nik }}/delete" method="POST">
-                            @csrf
-                            <a class="btn btn-danger btn-sm delete-confirm">
-                            <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-trash"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 7l16 0" /><path d="M10 11l0 6" /><path d="M14 11l0 6" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
-                            </a>
-                          </form>
-                          </td>
-                        </tr>
-                        @endforeach
-                      </tbody>
-                    </table>
-                    {{ $karyawan->links('vendor.pagination.bootstrap-5') }}
-                  </div>
-                </div>
-              </div>
+</div>
 
-              <div class="modal modal-blur fade" id="modal-tambahdata" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+{{-- MODAL TAMBAH DATA --}}
+<div class="modal modal-blur fade" id="modal-tambahdata" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
         <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title">Tambah Karyawan</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body" class="edit">
-            <form action="/karyawan/store" method="POST" id="formkaryawan" enctype="multipart/form-data">
-              @csrf
-            <div class="input-icon mb-3">
-                                <span class="input-icon-addon">
-                                  <!-- Download SVG icon from http://tabler-icons.io/i/user -->
-                                  <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-id-badge-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 12h3v4h-3z" /><path d="M10 6h-6a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1 -1v-12a1 1 0 0 0 -1 -1h-6" /><path d="M10 3m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /><path d="M14 16h2" /><path d="M14 12h4" /></svg>
-                                </span>
-                                <input type="text" name="nik" id="nik" value="" class="form-control" placeholder="NIK">
-                              </div>
-              <div class="input-icon mb-3">
-                                <span class="input-icon-addon">
-                                  <!-- Download SVG icon from http://tabler-icons.io/i/user -->
-                                  <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M12 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path></svg>
-                                </span>
-                                <input type="text" name="nama" id="nama" value="" class="form-control" placeholder="Name">
-                              </div>
-                <div class="input-icon mb-3">
-                                <span class="input-icon-addon">
-                                  <!-- Download SVG icon from http://tabler-icons.io/i/user -->
-                                  <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="currentColor"  class="icon icon-tabler icons-tabler-filled icon-tabler-badge"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M16.486 3.143l-4.486 2.69l-4.486 -2.69a1 1 0 0 0 -1.514 .857v13a1 1 0 0 0 .486 .857l5 3a1 1 0 0 0 1.028 0l5 -3a1 1 0 0 0 .486 -.857v-13a1 1 0 0 0 -1.514 -.857z" /></svg>
-                                </span>
-                                <input type="text" name="jabatan" id="jabatan" value="" class="form-control" placeholder="Jabatan">
-                              </div>
-                  <div class="input-icon mb-3">
-                                <span class="input-icon-addon">
-                                  <!-- Download SVG icon from http://tabler-icons.io/i/user -->
-                                  <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-phone"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" /></svg>
-                                </span>
-                                <input type="text" name="telepon" id="telepon" value="" class="form-control" placeholder="Telepon">
-                              </div>
+            <div class="modal-header">
+                <h5 class="modal-title">Tambah Data Mahasiswa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form action="/karyawan/store" method="POST" id="formkaryawan">
+                    @csrf
                     <div class="row">
-                      <div class="col">
-                        <select name="kode_dept" id="kode_dept" class="form-select">
-                          <option value="">Departemen</option>
-                          @foreach ($karyawan as $d)
-                          <option {{ Request('kode_dept')==$d->kode_dept ? 'selected' : '' }} value="{{ $d->kode_dept }}">
-                        {{ $d->Nama_dept }}</option>
-                          @endforeach
-                        </select>
-                      </div>
+                        <div class="col-lg-6 mb-3">
+                            <label class="form-label">NIM</label>
+                            <input type="text" name="nim" class="form-control" placeholder="Masukkan NIM">
+                        </div>
+                        <div class="col-lg-6 mb-3">
+                            <label class="form-label">Nama Lengkap</label>
+                            <input type="text" name="nama" class="form-control" placeholder="Masukkan Nama">
+                        </div>
                     </div>
-                  <div class="row">
-                    <div class="col">
-                      <div class="form-group">
-                        <button class="btn btn-primary w-100">simpan</button>
-                      </div>
+                    <div class="row">
+                        <div class="col-lg-6 mb-3">
+                            <label class="form-label">Tempat, Tgl Lahir</label>
+                            <input type="text" name="ttl" class="form-control" placeholder="Contoh: Yogyakarta, 16 Maret 2003">
+                        </div>
+                        <div class="col-lg-6 mb-3">
+                            <label class="form-label">Program Studi</label>
+                            <select name="prodi" class="form-select">
+                                <option value="">Pilih Prodi</option>
+                                @foreach ($prodi as $p) 
+                                    <option value="{{ $p->Nama_prodi }}">{{ $p->Nama_prodi }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
-                  </div>
-            </form>
-
-          </div>
+                    <div class="row">
+                        <div class="col-lg-3 mb-3">
+                            <label class="form-label">Angkatan</label>
+                            <input type="text" name="angkatan" class="form-control" placeholder="2022">
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="form-label">Posisi</label>
+                            <select name="posisi" class="form-select">
+                                <option value="Kiper">Kiper</option>
+                                <option value="Anchor">Anchor</option>
+                                <option value="Flank">Flank</option>
+                                <option value="Pivot">Pivot</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="form-label">Kaki Kuat</label>
+                            <select name="kaki_kuat" class="form-select">
+                                <option value="Kanan">Kanan</option>
+                                <option value="Kiri">Kiri</option>
+                                <option value="Keduanya">Keduanya</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-3 mb-3">
+                            <label class="form-label">No. Punggung</label>
+                            <input type="number" name="no_punggung" class="form-control" placeholder="00">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" placeholder="email@domain.com">
+                        </div>
+                        <div class="col-lg-6 mb-3">
+                            <label class="form-label">Telepon</label>
+                            <input type="text" name="telepon" class="form-control" placeholder="0812...">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Alamat</label>
+                        <textarea name="alamat" class="form-control" rows="2"></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary w-100">Simpan Data</button>
+                    </div>
+                </form>
+            </div>
         </div>
-      </div>
     </div>
+</div>
 
-    <div class="modal modal-blur fade" id="modal-editdata" tabindex="-1" role="dialog" aria-hidden="true">
-      <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+{{-- MODAL EDIT DATA --}}
+<div class="modal modal-blur fade" id="modal-editdata" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
         <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title">Edit Karyawan</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-          </div>
-          <div class="modal-body" id="loadeditform">
-
-          </div>
-          </div>
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Data Mahasiswa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="loadeditform">
+            </div>
         </div>
-      </div>
     </div>
+</div>
 @endsection
 
 @push('myscript')
@@ -166,90 +215,38 @@
         });
 
         $(".edit").click(function(){
-            var nik = $(this).attr('nik');
+            var nim = $(this).attr('nim');
             $.ajax({
-              type : 'POST'
-            , url: '/karyawan/edit'
-            ,cache :false
-            , data: {
-                _token: "{{ csrf_token() }}"
-                , nik: nik
-            }
-            , success: function(respond){
-              $("#loadeditform").html(respond);
-            }
+                type : 'POST',
+                url: '/karyawan/edit',
+                cache :false,
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    nim: nim
+                },
+                success: function(respond){
+                    $("#loadeditform").html(respond);
+                    $("#modal-editdata").modal("show");
+                }
             });
-            $("#modal-editdata").modal("show");
         });
 
         $(".delete-confirm").click(function(e){
-          var form = $(this).closest('form');
-          Swal.fire({
-              title: "Apakah anda ingin menghapus data ini??"
-              , showCancelButton: true
-              , confirmButtonText: 'Delete'
+            var form = $(this).closest('form');
+            Swal.fire({
+                title: "Apakah anda yakin?",
+                text: "Data ini akan dihapus permanen!",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, Hapus!',
+                cancelButtonText: 'Batal'
             }).then((result)=>{
-              if (result.isConfirmed){
-                form.submit();
-                swal.fire('deleted','','success')
-              }
+                if (result.isConfirmed){
+                    form.submit();
+                }
             })
-        });
-
-        
-        $("#formkaryawan").submit(function(){
-          var nik = $("#nik").val();
-          var nama = $("#nama").val();
-          var jabatan = $("#jabatan").val();
-          var telepon = $("#telepon").val();
-          var kode_dept = $("#kode_dept").val();
-
-          if(nik == ""){
-            Swal.fire({
-              icon: "error",
-              title: "Oops...",
-              text: "Something went wrong!",
-            }).then((result)=>{
-              $("#nik").focus();
-            });
-            return false;
-          }else if(nama == ""){
-            Swal.fire({
-              icon: "error",
-              title: "Oops...",
-              text: "Something went wrong!",
-            }).then((result)=>{
-              $("#nama").focus();
-            });
-            return false;
-          }else if(jabatan == ""){
-            Swal.fire({
-              icon: "error",
-              title: "Oops...",
-              text: "Something went wrong!",
-            }).then((result)=>{
-              $("#jabatan").focus();
-            });
-            return false;
-          }else if(telepon == ""){
-            Swal.fire({
-              icon: "error",
-              title: "Oops...",
-              text: "Something went wrong!",
-            }).then((result)=>{
-              $("#telepon").focus();
-            });
-            return false;
-          }else if(kode_dept == ""){
-            Swal.fire({
-              icon: "error",
-              title: "Oops...",
-              text: "Something went wrong!",
-            }).then((result)=>{
-              $("#kode_dept").focus();
-            });
-            return false;
-          }
         });
     });
 </script>

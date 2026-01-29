@@ -15,112 +15,165 @@ class PresensiControllers extends Controller
     public function create()
     {
         $hariini = date("Y-m-d");
-        $nik = Auth::guard('karyawan')->user()->nik;
-        $cek = DB::table('presensi')->where('tgl_presensi', $hariini)->where('nik', $nik)->count();
+        $nim = Auth::guard('karyawan')->user()->nim;
+        $cek = DB::table('presensi')->where('tgl_presensi', $hariini)->where('nim', $nim)->count();
         $lok_kantor = DB::table('lokasi_kantor')->where('id', 1)->first();
         return view('presensi.create', compact('cek','lok_kantor'));
     }
 
     public function store(Request $request)
     {
-        $nik = Auth::guard('karyawan')->user()->nik;
+        $nim = Auth::guard('karyawan')->user()->nim;
         $tgl_presensi = date('Y-m-d');
         $jam = date("H:i:s");
-        $lokasi = $request->lokasi;
+    
+        // 🔹 Ambil lokasi kantor dari database
         $lok_kantor = DB::table('lokasi_kantor')->where('id', 1)->first();
         $lok = explode(",", $lok_kantor->lokasi);
         $latitudekantor = $lok[0];
         $longtitudekantor = $lok[1];
-        $cek = DB::table('presensi')->where('tgl_presensi', $tgl_presensi)->where('nik', $nik)->count();
-        if($cek > 0){
-            $ket = "Out";
-        }else{
-            $ket = "In";
+    
+        // 🔹 Ambil lokasi user dari request
+        $lokasi = $request->lokasi;
+        $lokasiuser = explode(",", $lokasi);
+        $latitudeuser = $lokasiuser[0];
+        $longtitudeuser = $lokasiuser[1];
+    
+        // 🔹 Hitung jarak user ke kantor
+        $jarak = $this->distance($latitudekantor, $longtitudekantor, $latitudeuser, $longtitudeuser);
+        $radius = round($jarak["meters"]);
+    
+        // 🔹 Ambil data presensi hari ini
+        $presensi = DB::table('presensi')
+            ->where('tgl_presensi', $tgl_presensi)
+            ->where('nim', $nim)
+            ->first();
+    
+        // ✅ Cegah jika sudah absen masuk & pulang
+        if ($presensi && $presensi->jam_in && $presensi->jam_out) {
+            return response("DONE");
         }
+    
+        // ❌ Validasi radius kantor
+        
+
+        $radiusDariAdmin = DB::table('lokasi_kantor')->where('id', 1)->value('radius');
+
+        if ($radius > $radiusDariAdmin) {
+        return response("Error: Maaf, Anda berada di luar radius kantor.");
+        }
+    
+        // 🔹 Tentukan status presensi (In / Out)
+        $ket = $presensi ? "Out" : "In";
+    
+        // 🔹 Proses simpan foto absensi
         $image = $request->image;
-        $folderPath ="public/uploads/absensi/";
-        $formatName = $nik . "-" . $tgl_presensi. "-" . $ket;
-        $image_parts = explode(";base64",$image);
+        $folderPath = "public/uploads/absensi/";
+        $formatName = $nim . "-" . $tgl_presensi . "-" . $ket;
+        $image_parts = explode(";base64,", $image);
         $image_base64 = base64_decode($image_parts[1]);
         $fileName = $formatName . ".png";
-        $file = $folderPath. $fileName;
-        $data = [
-            'nik' => $nik,
-            'tgl_presensi' => $tgl_presensi,
-            'jam_in' => $jam,
-            'foto_in' => $fileName,
-            'lokasi_in' => $lokasi
-        ];
-        if($cek > 0){
+        $filePath = $folderPath . $fileName;
+    
+        // 🔹 Jika sudah absen masuk → update jam pulang
+        if ($presensi) {
             $data_pulang = [
-            'jam_out' => $jam,
-            'foto_out' => $fileName,
-            'lokasi_out' => $lokasi
+                'jam_out' => $jam,
+                'foto_out' => $fileName,
+                'lokasi_out' => $lokasi
             ];
-            $update = DB::table('presensi')->where('tgl_presensi', $tgl_presensi)->where('nik', $nik)->update($data_pulang);
-            if ($update){
-                echo 0;
-                Storage::put($file, $image_base64);
-            }else{
-                echo 1;
+    
+            $update = DB::table('presensi')
+                ->where('tgl_presensi', $tgl_presensi)
+                ->where('nim', $nim)
+                ->update($data_pulang);
+    
+            if ($update) {
+                Storage::put($filePath, $image_base64);
+                return response("OUT");
+            } else {
+                return response("ERROR");
             }
-        }else{
-            $simpan = DB::table('presensi')->insert($data);
-        if ($simpan){
-            echo 0;
-            Storage::put($file, $image_base64);
-        }else{
-            echo 1;
+    
+        } else {
+            // 🔹 Jika belum absen → simpan absen masuk
+            $data_masuk = [
+                'nim' => $nim,
+                'tgl_presensi' => $tgl_presensi,
+                'jam_in' => $jam,
+                'foto_in' => $fileName,
+                'lokasi_in' => $lokasi
+            ];
+    
+            $simpan = DB::table('presensi')->insert($data_masuk);
+    
+            if ($simpan) {
+                Storage::put($filePath, $image_base64);
+                return response("IN");
+            } else {
+                return response("ERROR");
+            }
         }
-        }
-        
-        Storage::put($file, $image_base64);
-        echo "0";
-
     }
+    
+
+
+
     
 
     public function editprofile()
     {   
-        $nik = Auth::guard('karyawan')->user()->nik;
-        $karyawan = DB::table('karyawan')->where('nik', $nik)->first();
+        $nim = Auth::guard('karyawan')->user()->nim;
+        $karyawan = DB::table('karyawan')->where('nim', $nim)->first();
         return view('presensi.editprofile', compact('karyawan'));
     }
 
     public function updateprofil(Request $request)
 {
-    $nik = Auth::guard('karyawan')->user()->nik;
-    $karyawan = DB::table('karyawan')->where('nik', $nik)->first();
+    $nim = Auth::guard('karyawan')->user()->nim;
+    $karyawan = DB::table('karyawan')->where('nim', $nim)->first();
 
     $data = [
-        'nama' => $request->nama,
+        'nama'    => $request->nama,
         'telepon' => $request->telepon,
+        'email'   => $request->email,
+        'alamat'  => $request->alamat,
     ];
 
-    // Hanya update password jika diisi
     if (!empty($request->password)) {
         $data['password'] = Hash::make($request->password);
     }
 
-    // Hanya update foto jika diupload
+    // Pastikan 'enctype="multipart/form-data"' sudah ada di tag <form> Blade
     if ($request->hasFile('foto')) {
-        $foto = $nik . "." . $request->file('foto')->getClientOriginalExtension();
-        $request->file('foto')->storeAs('public/uploads/karyawan', $foto);
+        $file = $request->file('foto');
+        $extension = $file->getClientOriginalExtension();
+        $foto = $nim . "." . $extension;
+        $folderPath = "public/uploads/karyawan/";
+
+        // Hapus foto lama jika ada
+        if (!empty($karyawan->foto) && Storage::disk('public')->exists('uploads/karyawan/' . $karyawan->foto)) {
+            Storage::disk('public')->delete('uploads/karyawan/' . $karyawan->foto);
+        }
+
+        // Simpan foto baru
+        $file->storeAs($folderPath, $foto);
         $data['foto'] = $foto;
     }
 
-    // Update data ke DB
-    $update = DB::table('karyawan')->where('nik', $nik)->update($data);
+    try {
+        $update = DB::table('karyawan')->where('nim', $nim)->update($data);
 
-// Tetap sukses jika update data atau upload file dilakukan
-if ($update || $request->hasFile('foto')) {
-    return Redirect::back()->with(['success' => 'Data Berhasil di Update']);
-} else {
-    return Redirect::back()->with(['error' => 'Tidak ada perubahan data']);
+        // Berhasil jika data teks berubah ATAU ada foto baru yang diupload
+        if ($update || $request->hasFile('foto')) {
+            return Redirect::back()->with(['success' => 'Profil Berhasil Diperbarui']);
+        } else {
+            return Redirect::back()->with(['error' => 'Tidak ada perubahan data']);
+        }
+    } catch (\Exception $e) {
+        return Redirect::back()->with(['error' => 'Gagal Update: ' . $e->getMessage()]);
+    }
 }
-
-}
-
 
     public function history()
     {
@@ -131,12 +184,12 @@ if ($update || $request->hasFile('foto')) {
     public function gethistory(Request $request) {
         $bulan = $request->bulan;
         $tahun = $request->tahun;
-        $nik = Auth::guard('karyawan')->user()->nik;
+        $nim = Auth::guard('karyawan')->user()->nim;
 
         $history = DB::table('presensi')
         ->whereRaw('MONTH(tgl_presensi)="' .$bulan . '"')
         ->whereRaw('YEAR(tgl_presensi)="' .$tahun . '"')
-        ->where('nik', $nik)
+        ->where('nim', $nim)
         ->orderBy('tgl_presensi')
         ->get();
 
@@ -144,8 +197,8 @@ if ($update || $request->hasFile('foto')) {
     }
 
     public function izin() {
-        $nik = Auth::guard('karyawan')->user()->nik;
-        $dataizin = DB::table('izin')->where('nik', $nik)->get();
+        $nim = Auth::guard('karyawan')->user()->nim;
+        $dataizin = DB::table('izin')->where('nim', $nim)->get();
         return view('presensi.izin', compact( 'dataizin'));
     }
 
@@ -154,16 +207,19 @@ if ($update || $request->hasFile('foto')) {
     }
 
     public function storeizin(Request $request) {
-        $nik = Auth::guard('karyawan')->user()->nik;
-        $tanggalizin = now(); // gunakan timestamp lengkap
+        $nim = Auth::guard('karyawan')->user()->nim;
+        $dari_tanggal = now(); // gunakan timestamp lengkap
+        $sampai_tanggal = $request->sampai_tanggal;
         $status = $request->status;
         $keterangan = $request->keterangan;
     
         $data = [
-            'nik' => $nik,
-            'tanggalizin' => $tanggalizin,
+            'nim' => $nim,
+            'dari_tanggal' => $dari_tanggal,
+            'sampai_tanggal' => $sampai_tanggal,
             'status' => $status,
-            'keterangan' => $keterangan
+            'keterangan' => $keterangan,
+            'status_approve' => 0
         ];
     
         $simpan = DB::table('izin')->insert($data);
@@ -174,6 +230,42 @@ if ($update || $request->hasFile('foto')) {
             return redirect('/izin')->with(['success' => "Data gagal disimpan"]);
         }
     }
+
+    public function editizin(Request $request)
+{
+    $id = $request->id;
+    
+    // Gunakan tabel 'izin' (karena 'pengajuan_izin' menyebabkan error sebelumnya)
+    $izin = DB::table('izin')->where('id', $id)->first();
+    
+    // Jika data tidak ditemukan, kirim error agar Ajax mendeteksinya
+    if (!$izin) {
+        return response()->json(['message' => 'Data tidak ditemukan'], 404);
+    }
+
+    return view('presensi.geteditform', compact('izin'));
+}
+
+public function updateizin(Request $request, $id)
+{
+    try {
+        DB::table('izin')->where('id', $id)->update([
+            'tgl_izin_dari'   => $request->dari_tanggal,
+            'tgl_izin_sampai' => $request->sampai_tanggal,
+            'status'          => $request->status,
+            'keterangan'      => $request->keterangan,
+        ]);
+        return redirect()->back()->with(['success' => 'Data Berhasil Diupdate']);
+    } catch (\Exception $e) {
+        return redirect()->back()->with(['error' => 'Gagal Update: ' . $e->getMessage()]);
+    }
+}
+    
+    public function deleteizin($id)
+    {
+        DB::table('izin')->where('id', $id)->delete();
+        return redirect('/presensi/izin')->with(['success' => 'Data Berhasil Dihapus']);
+    }
     
 
     public function monitoring(){
@@ -181,16 +273,16 @@ if ($update || $request->hasFile('foto')) {
     }
 
     public function getpresensi(Request $request) {
-        $tanggal = $request->tanggal;
-        $presensi = DB::table('presensi')
-        ->select('presensi.*','nama','nama_dept')
-        ->join('karyawan', 'presensi.nik', '=','karyawan.nik')
-        ->join('departemen','karyawan.kode_dept','=','departemen.kode_dept')
-        ->where('tgl_presensi',$tanggal)
-        ->get();
-
-        return view('presensi.getpresensi', compact('presensi'));
-    }
+    $tanggal = $request->tanggal;
+    $presensi = DB::table('presensi')
+    ->select('presensi.*','nama','nama_dept')
+    ->leftJoin('karyawan', 'presensi.nik', '=','karyawan.nik')      // DIUBAH MENJADI LEFT JOIN
+    ->leftJoin('departemen','karyawan.kode_dept','=','departemen.kode_dept') // DIUBAH MENJADI LEFT JOIN
+    ->where('tgl_presensi',$tanggal)
+    ->get();
+    
+    return view('presensi.getpresensi', compact('presensi'));
+}
 
     public function laporan()  {
         $karyawan = DB::table('karyawan')->orderBy('nama')->get();
@@ -247,12 +339,19 @@ if ($update || $request->hasFile('foto')) {
 
     public function izinsakit(){
         $izinsakit = DB::table('izin')
-        ->join('karyawan','izin.nik','=','karyawan.nik')
-        ->orderBy('tanggalizin', 'desc')
-        ->orderBy('id', 'desc') // jika tanggal sama, ID lebih besar dianggap lebih baru
-        ->get();
+            ->leftJoin('karyawan','izin.nik','=','karyawan.nik')
+            ->select(
+                'izin.*',
+                'karyawan.nama as nama',
+                'karyawan.jabatan as jabatan'
+            )
+            ->orderBy('izin.dari_tanggal', 'desc')
+            ->orderBy('izin.id', 'desc')
+            ->get();
+    
         return view('presensi.izinsakit', compact('izinsakit'));
     }
+    
 
     public function approveizinsakit(Request $request) {
         $status_approve = $request->status_approve;
@@ -320,4 +419,19 @@ if ($update || $request->hasFile('foto')) {
         $presensi = DB::table('presensi')->where('lokasi_in', $lokasi_in)->first();
         return view('presensi.showmaps', compact('presensi'));
     }
+
+    function distance($lat1, $lon1, $lat2, $lon2)
+    {
+        $theta = $lon1 - $lon2;
+        $miles = (sin(deg2rad($lat1)) * sin(deg2rad($lat2))) + (cos(deg2rad($lat1)) * cos(deg2rad($lat2)) * cos(deg2rad($theta)));
+        $miles = acos($miles);
+        $miles = rad2deg($miles);
+        $miles = $miles * 60 * 1.1515;
+        $feet = $miles * 5280;
+        $yards = $feet / 3;
+        $kilometers = $miles * 1.609344;
+        $meters = $kilometers * 1000;
+        return compact('meters');
+    }
+
 } 

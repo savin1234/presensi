@@ -165,7 +165,7 @@
                         Data Karyawan
                       </a>
                       <a class="dropdown-item" href="/departemen">
-                        Departemen
+                        Prodi
                       </a>
                     </div>
                   </div>

@@ -14,7 +14,7 @@
                 <strong>history</strong>
             </div>
         </a>
-        <a href="/inputkode" class="item">
+        <a href="/create" class="item">
             <div class="col">
                 <div class="action-button large">
                     <ion-icon name="camera" role="img" class="md hydrated" aria-label="add outline"></ion-icon>

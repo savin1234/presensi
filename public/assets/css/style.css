@@ -59,8 +59,8 @@ button:focus {
   left: 0;
   right: 0;
   z-index: 999;
-  background: #fff;
-  color: #141515;
+  background: #242424;
+  color: #FFD700;
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.08);
 }
 
@@ -351,11 +351,12 @@ button:focus {
   bottom: 0;
   left: 0;
   right: 0;
-  background: #ffffff;
+  background: #4f5050;
   display: flex;
   align-items: center;
   justify-content: center;
   border-top: 1px solid #e1e1e1;
+  border-radius: 20px;
   padding-left: 4px;
   padding-right: 4px;
   padding-bottom: env(safe-area-inset-bottom);
@@ -420,6 +421,7 @@ button:focus {
 
 .appBottomMenu .item .action-button {
   display: inline-flex;
+  background-color: white;
   width: 50px;
   height: 50px;
   margin-left: -5px;
@@ -427,7 +429,7 @@ button:focus {
   align-items: center;
   justify-content: center;
   border-radius: 200px;
-  background: #1e74fd;
+  background: #FFD700;
 }
 
 .appBottomMenu .item .action-button.large {
@@ -464,7 +466,7 @@ button:focus {
 .appBottomMenu .item.active i.icon,
 .appBottomMenu .item.active ion-icon,
 .appBottomMenu .item.active strong {
-  color: #1e74fd !important;
+  color: #FFD700 !important;
   font-weight: 500;
 }
 
@@ -525,6 +527,7 @@ button:focus {
   /* padding: 56px 0; */
   margin-bottom: env(safe-area-inset-bottom);
   margin-top: env(safe-area-inset-top);
+  background-color: #242424;
 }
 
 #appCapsule.extra-header-active {
@@ -1478,7 +1481,7 @@ i.icon {
 }
 
 .imaged.w64 {
-  width: 64px !important;
+  width: 45px !important;
 }
 
 .imaged.w76 {
@@ -1583,12 +1586,12 @@ a.badge-secondary {
 
 .badge-success,
 a.badge-success {
-  background: #34c759 !important;
+  background: #388E3C !important;
 }
 
 .badge-danger,
 a.badge-danger {
-  background: #ec4433 !important;
+  background: #D32F2F !important;
 }
 
 .badge-warning,
@@ -1837,6 +1840,7 @@ a.badge-dark {
   font-size: 20px;
   border-radius: 400px;
   margin-right: 16px;
+  background-color: #4f5050;
 }
 
 .image-listview > li .item .icon-box.bg-primary,
@@ -1983,14 +1987,20 @@ a.badge-dark {
 }
 
 .card {
-  background: #ffffff;
+  background-color: #242424;
+  border-color: #FFD700;
   border-radius: 6px;
   border: 0;
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.08);
 }
 
 .card .card-body {
+  background-color: #454646;
+  color:  #AAAAAA;
   padding: 24px 16px;
+  border-color: #FFD700;
+
+  border-radius: 20px;
   line-height: 1.4em;
 }
 
@@ -2166,16 +2176,26 @@ a.badge-dark {
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.08) !important;
 }
 
-.btn-lg {
-  height: 48px;
-  padding: 3px 24px;
-  font-size: 18px;
+.form-group {
+  margin-bottom: 16px;
 }
 
-.btn-lg i.icon,
-.btn-lg ion-icon {
-  font-size: 26px;
+.form-button-group {
+  margin-top: 12px;
+  margin-bottom: 50px; /* aman di iPhone */
 }
+
+html, body {
+  height: -webkit-fill-available;
+}
+
+input.form-control {
+  padding: 12px;
+  height: 44px;
+  font-size: 15px;
+}
+
+
 
 .btn-sm {
   height: 30px;
@@ -2226,8 +2246,8 @@ a.badge-dark {
 }
 
 .btn-primary {
-  background: #1e74fd !important;
-  border-color: #1e74fd !important;
+  background: #FFD700 !important;
+  border-color: #FFD700 !important;
   color: #ffffff !important;
 }
 
@@ -2235,8 +2255,8 @@ a.badge-dark {
 .btn-primary:focus,
 .btn-primary:active,
 .btn-primary.active {
-  background: #0564fd !important;
-  border-color: #0564fd !important;
+  background: #242424!important;
+  border-color: #242424 !important;
 }
 
 .btn-primary.disabled,
@@ -3754,7 +3774,7 @@ a.bg-dark:active {
 
 .text-primary,
 a.text-primary {
-  color: #1e74fd !important;
+  color: #FFD700 !important;
 }
 
 .text-secondary,
@@ -5464,7 +5484,7 @@ textarea,
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #1e74fd;
+  background: #FFD700;
   border-radius: 100%;
   color: #fff !important;
 }
@@ -5478,7 +5498,7 @@ textarea,
 
 .fab-button .fab:hover,
 .fab-button .fab:active {
-  background: #1e74fd;
+  background: #FFD700;
 }
 
 .fab-button.text .fab {
@@ -5517,7 +5537,7 @@ textarea,
 
 .fab-button .dropdown-menu .dropdown-item {
   padding: 0;
-  background: #1e74fd;
+  background: #FFD700;
   width: 42px;
   height: 42px;
   display: flex !important;
@@ -5531,7 +5551,7 @@ textarea,
 
 .fab-button .dropdown-menu .dropdown-item:hover,
 .fab-button .dropdown-menu .dropdown-item:active {
-  background: #1e74fd;
+  background: #FFD700;
 }
 
 .fab-button .dropdown-menu .dropdown-item i.icon,
@@ -7022,7 +7042,7 @@ body.dark-mode-active .appHeader {
 }
 
 body.dark-mode-active .appHeader .pageTitle {
-  color: #ffffff;
+  color: #141515;
 }
 
 body.dark-mode-active .appHeader.transparent {
@@ -7996,7 +8016,7 @@ body.dark-mode-active .cart-item .cart-item-footer {
 
 #user-section {
   height: 180px;
-  background-color: #092c9f;
+  background-color: #242424;
   padding: 20px;
 }
 
@@ -8010,10 +8030,12 @@ body.dark-mode-active .cart-item .cart-item-footer {
   line-height: 2px;
 }
 #user-name {
-  color: white;
+  margin-top: 10px;
+  color: #FFD700;
 }
 #user-role {
-  color: white;
+  margin-top: 10px;
+  color: #AAAAAA;
 }
 
 #menu-section {
@@ -8030,14 +8052,15 @@ body.dark-mode-active .cart-item .cart-item-footer {
 
 #presence-section {
   position: absolute;
-  top: 150px;
+  top: 300px;
   width: 100%;
-  background-color: #e9ecef;
+  background-color: white;
+  border-color: #FFD700;
   border-radius: 10px 10px 0px 0px;
 }
 
 .todaypresence {
-  margin-top: 90px;
+  margin-top: 10px;
   margin-bottom: 20px;
 }
 
@@ -8046,23 +8069,6 @@ body.dark-mode-active .cart-item .cart-item-footer {
   justify-content: space-evenly;
 }
 
-.gradasigreen {
-  color: white;
-  background-image: linear-gradient(
-    to bottom right,
-    rgba(21, 189, 74, 1),
-    rgba(21, 189, 74, 0.8)
-  );
-}
-
-.gradasired {
-  color: white;
-  background-image: linear-gradient(
-    to bottom right,
-    rgba(184, 13, 45, 1),
-    rgba(184, 13, 45, 0.8)
-  );
-}
 
 .iconpresence {
   font-size: 30px;
@@ -8073,7 +8079,7 @@ body.dark-mode-active .cart-item .cart-item-footer {
 }
 
 .presencetitle {
-  color: white;
+  color: #4f5050;
   font-weight: 600;
 }
 
@@ -8083,4 +8089,253 @@ body.dark-mode-active .cart-item .cart-item-footer {
 #chartdiv {
   width: 100%;
   height: 500px;
+}
+.select-icon {
+  position: relative;
+}
+.select-icon select {
+  appearance: none; /* sembunyikan arrow bawaan browser */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  padding-right: 2.2rem; /* beri ruang untuk ikon */
+}
+.select-icon svg {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #6c757d;
+}
+
+.select-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.select-wrapper select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  width: 100%;
+  padding-right: 2.5rem; /* ruang untuk ikon */
+  padding-left: 1rem;
+  height: 45px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  background-color: #fff;
+  font-size: 15px;
+  color: #212529;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.select-wrapper select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  outline: none;
+}
+
+.select-wrapper svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #6c757d;
+  transition: color 0.2s;
+}
+
+.select-wrapper select:focus + svg {
+  color: #0d6efd;
+}
+/* beri jarak antar input */
+.form-group.boxed {
+  margin-bottom: 18px !important;
+}
+
+/* geser tombol login ke bawah */
+.mt-login {
+  margin-top: 24px !important;
+}
+
+/* ruang aman agar tidak tertutup toolbar iPhone */
+#appCapsule {
+  padding-bottom: 120px !important;
+}
+
+/* Safari/iPhone safe height fix */
+html, body {
+  height: -webkit-fill-available;
+}
+/* FIX tombol login menutupi input */
+.form-button-group {
+  position: static !important;
+  bottom: auto !important;
+  min-height: auto !important;
+  padding: 0 !important;
+  margin-top: 20px !important;
+}
+
+.rekappresensi{
+  color: #AAAAAA;
+}
+
+h3 {
+  color: #AAAAAA;
+}
+
+.card-mp{
+  border: 2px solid #AAAAAA; /* Garis tepi Emas */
+  border-radius: 10px; /* Lengkungan sudut */
+  padding: 15px;
+}
+
+
+/* Styling Utama Card Riwayat Kehadiran */
+.history-card {
+  background-color: white; /* Background card, sedikit lebih terang dari body */
+  padding: 15px;
+  margin-bottom: 10px; /* Jarak antar kartu */
+  border-radius: 10px; /* Sudut melengkung */
+  color: #2C2C2C; /* Teks putih di dalam kartu */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Mengatur tata letak menggunakan Flexbox (membutuhkan Bootstrap class d-flex) */
+.history-card > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Styling badge status (Terlambat, Masuk Kerja, Libur) */
+.status-badge {
+  padding: 3px 8px;
+  border-radius: 5px; /* Sedikit melengkung seperti pil */
+  font-size: 0.8em;
+  font-weight: bold;
+  display: inline-block; /* Agar bisa diatur padding */
+}
+
+/* Styling kolom kanan (tempat jam dan status) */
+.status-right {
+  text-align: right;
+}
+
+/* Pastikan elemen di kolom kiri (tanggal) menggunakan font yang tepat */
+.history-info strong {
+  font-weight: 600; 
+}
+
+/* HEADER APP - Menyesuaikan dengan Dark Mode Emas */
+.appHeader.bg-primary {
+  background-color: #212121 !important; /* Hitam Gelap */
+  border-bottom: 1px solid #333;
+}
+.appHeader .PageTitle {
+  color: #FFD700; /* Emas */
+}
+.appHeader .headerButton ion-icon {
+  color: #FFFFFF; /* Putih */
+}
+
+/* FAB BUTTON - Sesuaikan dengan tema */
+.fab {
+  background-color: #FFD700; /* Emas */
+  color: #333333; /* Ikon gelap di atas emas */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* CARD LIST IZIN / SAKIT */
+.izin-card {
+  background-color: #ffffff; /* Background card, sedikit lebih terang dari body */
+  padding: 15px;
+  margin-bottom: 10px; /* Jarak antar kartu */
+  border-radius: 10px; 
+  color: #FFD700; /* Teks default putih di dalam card */
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.izin-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Sejajarkan vertikal di tengah */
+}
+
+.tgl-izin strong {
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+.jenis-izin {
+  color: #BBBBBB; /* Abu-abu terang untuk keterangan jenis izin */
+  font-size: 0.9em;
+  margin-top: 2px;
+}
+
+/* Status Badge */
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 5px; /* Sedikit melengkung */
+  font-size: 0.8em;
+  font-weight: bold;
+  display: inline-block;
+  /* Ganti warna badge di CSS agar serasi dengan Dark Mode: */
+}
+
+/* Override Badge Colors for Dark Mode */
+.status-badge.bg-warning { 
+  background-color: #D4AF37 !important; /* Emas/Coklat untuk Waiting */
+  color: #333333 !important;
+}
+.status-badge.bg-success {
+  background-color: #388E3C !important; /* Hijau Tua untuk Approve */
+  color: #FFFFFF !important;
+}
+.status-badge.bg-danger {
+  background-color: #D32F2F !important; /* Merah Tua untuk Decline */
+  color: #FFFFFF !important;
+}
+
+.keterangan-singkat small {
+  display: block;
+  color: #BBBBBB;
+  font-size: 0.75em;
+  margin-top: 4px;
+}
+
+/* Targetkan kontainer foto (.avatar) untuk menetapkan area gambar */
+.avatar {
+  width: 64px;
+  height: 64px;
+  overflow: hidden; /* Penting: menyembunyikan bagian gambar yang berlebih */
+  border-radius: 50%; /* Jika Anda ingin bentuk bulat */
+}
+
+/* Targetkan tag gambar di dalamnya untuk menyesuaikan skala */
+.avatar img {
+  /* Paksa gambar mengisi kontainer 64x64px */
+  width: 100%;
+  height: 100%;
+  
+  /* Paling Penting: Memastikan gambar tidak terdistorsi dan terpotong di tengah */
+  object-fit: cover; 
+  
+  /* Secara opsional, jika Anda tidak menggunakan border-radius di .avatar: */
+  border-radius: 50%; 
+}
+
+h1,h4{
+  color: #FFD700;
+}
+
+.avatar {
+  width: 48px !important;
+  height: 48px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  border-radius: 12px;
 }

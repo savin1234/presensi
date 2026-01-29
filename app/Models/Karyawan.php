@@ -12,9 +12,9 @@ class Karyawan extends Authenticatable
     use HasFactory, Notifiable;
 
     protected $table ="karyawan";
-    protected $primaryKey = "nik";
+    protected $primaryKey = "nim";
     protected $fillable = [
-        'nik',
+        'nim',
         'nama',
         'jabatan',
         'telepon',

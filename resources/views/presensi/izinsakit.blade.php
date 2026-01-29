@@ -21,7 +21,8 @@
                     <thead>
                         <tr>
                             <th>No</th>
-                            <th>tanggal</th>
+                            <th>Dari tanggal</th>
+                            <th>Sampai tanggal</th>
                             <th>Nik</th>
                             <th>Nama</th>
                             <th>Jabatan</th>
@@ -35,11 +36,22 @@
                         @foreach ($izinsakit as $d)
                         <tr>
                             <td>{{ $loop->iteration }}</td>
-                            <td>{{ date('d-m-Y', strtotime($d->tanggalizin))  }}</td>
+                            <td>{{ date('d-m-Y', strtotime($d->dari_tanggal))  }}</td>
+                            <td>{{ date('d-m-Y', strtotime($d->sampai_tanggal))  }}</td>
                             <td>{{ $d->nik }}</td>
                             <td>{{ $d->nama }}</td>
                             <td>{{ $d->jabatan }}</td>
-                            <td>{{ $d->status == "i" ? "izin": "sakit" }}</td>
+                            <td>
+  {{ 
+    $d->status == "1" ? "Izin Sakit" : 
+    ($d->status == "2" ? "Cuti Keluarga Meninggal" :
+    ($d->status == "3" ? "Cuti Melahirkan" :
+    ($d->status == "4" ? "Cuti Ibadah" :
+    ($d->status == "5" ? "Cuti Belajar" :
+    ($d->status == "6" ? "Izin Tidak Masuk Kerja" : "-"))))) 
+  }}
+</td>
+
                             <td>{{ $d->keterangan }}</td>
                             <td>
                                 @if ($d->status_approve==1)

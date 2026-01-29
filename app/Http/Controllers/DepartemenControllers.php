@@ -11,20 +11,20 @@ use Illuminate\Support\Facades\DB;
 
 class DepartemenControllers extends Controller{
     public function index(){
-        $departemen = DB::table('departemen')->orderBy('kode_dept')->get();
-        return view('departemen.index', compact('departemen'));
+        $prodi = DB::table('prodi')->orderBy('kode_prodi')->get();
+        return view('departemen.index', compact('prodi'));
     }
 
     public function store(Request $request)  {
-        $kode_dept = $request->kode_dept;
-        $nama_dept = $request->nama_dept;
+        $kode_prodi = $request->kode_prodi;
+        $nama_prodi = $request->nama_prodi;
         try{
             $data = [
-                'kode_dept' => $kode_dept,
-                'nama_dept' => $nama_dept
+                'kode_prodi' => $kode_prodi,
+                'nama_prodi' => $nama_prodi
             ];
 
-            $simpan = DB::table('departemen')->insert($data);
+            $simpan = DB::table('prodi')->insert($data);
             return Redirect::back()->with(['success' => 'data berhasil disimpan']);
         }catch(\Exception $e){
         
@@ -33,31 +33,34 @@ class DepartemenControllers extends Controller{
     }
 
     public function edit(Request $request){
-        $kode_dept = $request->kode_dept;
-        $departemen = DB::table('departemen')->where('kode_dept', $kode_dept)->first();
-        return view('departemen.edit', compact( 'departemen'));
+        $kode_prodi = $request->kode_prodi;
+        $prodi = DB::table('prodi')->where('kode_prodi', $kode_prodi)->first();
+        return view('departemen.edit', compact( 'prodi'));
     }
 
-    public function update($kode_dept, Request $request){
-        $kode_dept = $request->kode_dept;
-        $nama_dept = $request->nama_dept;
-        $departemen = DB::table('departemen')->where('kode_dept',$kode_dept)->first();
-        try{
-            $data = [
-                'kode_dept' => $kode_dept,
-                'nama_dept' => $nama_dept
-            ];
+    public function update($kode_prodi, Request $request)
+{
+    $kode_dept_baru = $request->kode_dept;
+    $nama_prodi = $request->nama_prodi;
 
-            $update = DB::table('departemen')->where('kode_dept', $kode_dept)->update($data);
-            return Redirect::back()->with(['success' => 'data berhasil disimpan']);
-        }catch(\Exception $e){
-        
-        return Redirect::back()->with(['error' => 'data gagal disimpan']);
-    }
-    }
+    try {
+        $data = [
+            'kode_dept' => $kode_dept_baru,
+            'Nama_prodi' => $nama_prodi   // gunakan nama kolom yang benar (case sensitive)
+        ];
 
-    public function delete($kode_dept){
-        $delete = DB::table('departemen')->where('kode_dept', $kode_dept)->delete();
+        // gunakan kode_dept lama dari route
+        DB::table('prodi')->where('kode_prodi', $kode_prodi)->update($data);
+
+        return redirect()->back()->with('success', 'Data berhasil disimpan');
+    } catch (\Exception $e) {
+        return redirect()->back()->with('error', 'Data gagal disimpan: ' . $e->getMessage());
+    }
+}
+
+
+    public function delete($kode_prodi){
+        $delete = DB::table('prodi')->where('kode_prodi', $kode_prodi)->delete();
         if ($delete){
             return Redirect::back()->with(['success' => 'data berhasil dihapus']);
         }else {

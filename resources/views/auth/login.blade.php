@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#000000">
     <title>Mobilekit Mobile UI Kit</title>
-    <meta name="description" content="Mobilekit HTML Mobile UI Kit">
+    <meta name="description" content="SavvyTIme">
     <meta name="keywords" content="bootstrap 4, mobile template, cordova, phonegap, mobile, html" />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" sizes="32x32">
     <link rel="apple-touch-icon" sizes="180x180" href="assets/img/icon/192x192.png">
@@ -31,11 +31,13 @@
 
         <div class="login-form mt-1">
             <div class="section">
-                <img src="assets/img/sample/photo/logo.png" alt="image" class="form-image">
+            <a href="/panel">
+            <img src="assets/img/sample/photo/logo.png" alt="image" class="form-image">
+        </a>
             </div>
             <div class="section mt-1">
-                <h1>PT WINNICODE GARUDA TEKNOLOGI</h1>
-                <h4>Silahkan Login dengan NIK dan Password anda</h4>
+                <h1>SavvyTime</h1>
+                <h4>Silahkan Login dengan NIM dan Password anda</h4>
             </div>
             <div class="section mt-1 mb-5">
                 @php
@@ -47,37 +49,29 @@
                 </div>
                 @endif
                 <form action="/proseslogin" method="POST">
-                    @csrf
-                    <div class="form-group boxed">
-                        <div class="input-wrapper">
-                            <input type="text" name="nik" class="form-control" id="nik" placeholder="NIK">
-                            <i class="clear-input">
-                                <ion-icon name="close-circle"></ion-icon>
-                            </i>
-                        </div>
-                    </div>
+    @csrf
+    <div class="form-group boxed">
+        <div class="input-wrapper">
+            <input type="text" name="nim" class="form-control" id="nim" placeholder="NIM">
+            <i class="clear-input">
+                <ion-icon name="close-circle"></ion-icon>
+            </i>
+        </div>
+    </div>
 
-                    <div class="form-group boxed">
-                        <div class="input-wrapper">
-                            <input type="password" class="form-control" id="password" name="password" placeholder="Password">
-                            <i class="clear-input">
-                                <ion-icon name="close-circle"></ion-icon>
-                            </i>
-                        </div>
-                    </div>
-                    <div class="form-button-group">
-                        <button type="submit" class="btn btn-primary btn-block btn-lg">Log in</button>
-                    </div>
+    <div class="form-group boxed">
+        <div class="input-wrapper">
+            <input type="password" class="form-control" id="password" name="password" placeholder="Password">
+            <i class="clear-input">
+                <ion-icon name="close-circle"></ion-icon>
+            </i>
+        </div>
+    </div>
 
-                    <div class="form-links mt-2">
-                        <div>
-                            <a href="page-register.html">Register Now</a>
-                        </div>
-                        <div><a href="page-forgot-password.html" class="text-muted">Forgot Password?</a></div>
-                    </div>
-
-                    
-
+    <!-- Tambahkan margin-top di sini -->
+    <div class="form-button-group mt-login">
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Log in</button>
+    </div>
                 </form>
             </div>
         </div>

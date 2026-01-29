@@ -71,11 +71,21 @@
 @push('myscript')
 <script>
     Webcam.set({
-        height:480,
-        width:640,
-        imgae_format: 'jpeg',
-        jpeg_quality: 80,
-    });
+    height: 480,
+    width: 640,
+    image_format: 'jpeg',
+    jpeg_quality: 80,
+    constraints: {
+        facingMode: "user"
+    }
+});
+
+Webcam.attach('.webcam-capture');
+
+Webcam.on('error', function(err){
+    console.log("WEBCAM ERROR:", err);
+});
+
 
     Webcam.attach('.webcam-capture');
 
@@ -109,40 +119,78 @@ var circle = L.circle([lat_kantor, long_kantor], {
 
     }
 
-    $("#takeabsen").click(function(e){
-        Webcam.snap(function(uri){
-            image = uri;
-        })
-        var lokasi = $("#lokasi").val();
-        $.ajax({
-            type : 'POST'
-            , url: '/presensi/store'
-            , data: {
-                _token: "{{ csrf_token() }}"
-                ,image : image
-                , lokasi: lokasi
+    $("#takeabsen").click(function (e) {
+    Webcam.snap(function (uri) {
+        image = uri;
+    });
+
+    var lokasi = $("#lokasi").val();
+
+    $.ajax({
+        type: "POST",
+        url: "/presensi/store",
+        data: {
+            _token: "{{ csrf_token() }}",
+            image: image,
+            lokasi: lokasi,
+        },
+        cache: false,
+        success: function (respond) {
+            console.log("Respon server:", respond);
+
+            if (respond === "IN") {
+                Swal.fire({
+                    title: "Berhasil!",
+                    text: "Terima kasih, selamat bekerja!",
+                    icon: "success",
+                });
+                setTimeout(() => (window.location.href = "/dashboard"), 2000);
+
+            } else if (respond === "OUT") {
+                Swal.fire({
+                    title: "Berhasil!",
+                    text: "Terima kasih sudah bekerja keras hari ini, hati-hati di jalan 😉",
+                    icon: "success",
+                });
+                setTimeout(() => (window.location.href = "/dashboard"), 2000);
+
+            } else if (respond === "DONE") {
+                Swal.fire({
+                    title: "Sudah Presensi!",
+                    text: "Terima kasih, Anda sudah melakukan presensi hari ini 😊",
+                    icon: "info",
+                });
+
+            } else if (respond.startsWith("Error")) {
+                Swal.fire({
+                    title: "Gagal!",
+                    text: respond,
+                    icon: "error",
+                });
+
+            } else {
+                Swal.fire({
+                    title: "Error!",
+                    text: "Terjadi kesalahan tak terduga.",
+                    icon: "error",
+                });
             }
-            ,cache :false
-            , success: function(respond){
-                if (respond == 0) {
-                    Swal.fire({
-                title: 'Berhasil',
-                text: 'TerimaKasih, Selamat Bekerja',
-                icon: 'Success',
-                })
-                setTimeout("location.href='/dashboard'", 2000);
-                }else{
-                    Swal.fire({
-                title: 'Error',
-                text: 'Maaf Gagal, Silahkan hubungi IT',
-                icon: 'Success',
-                confirmButtonText: 'OK'
-                })
-                }
-                
-            }
-        })
-    })
+        },
+        error: function () {
+            Swal.fire({
+                title: "Server Error",
+                text: "Terjadi kesalahan koneksi ke server.",
+                icon: "error",
+            });
+        },
+    });
+});
+
+
+
+
+
+
        
 
     

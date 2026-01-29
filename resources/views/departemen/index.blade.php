@@ -4,7 +4,7 @@
               <div class="col">
                 <!-- Page pre-title -->
                 <h2 class="page-title">
-                  Departmen
+                  Prodi
                 </h2>
               </div>
               <!-- Page title actions -->
@@ -26,20 +26,20 @@
                       <thead>
                         <tr>
                           <th>No</th>
-                          <th>kode_dept</th>
-                          <th>nama_dept</th>
+                          <th>kode_prodi</th>
+                          <th>nama_prodi</th>
                           <th class="w-1"></th>
                         </tr>
                       </thead>
                       <tbody>
-                        @foreach ($departemen as $d)
+                        @foreach ($prodi as $d)
                         <tr>
                           <td>{{ $loop->iteration }}</td>
-                          <td class="text-secondary">{{ $d->kode_dept }}</td>
-                          <td class="text-secondary">{{ $d->Nama_dept }}</td>
+                          <td class="text-secondary">{{ $d->kode_prodi }}</td>
+                          <td class="text-secondary">{{ $d->Nama_prodi }}</td>
                           <td>
-                            <a href="#" class="edit" kode_dept="{{ $d->kode_dept }}">Edit</a>
-                            <form action="/departemen/{{ $d->kode_dept }}/delete" method="POST">
+                            <a href="#" class="edit" kode_prodi="{{ $d->kode_prodi }}">Edit</a>
+                            <form action="/departemen/{{ $d->kode_prodi }}/delete" method="POST">
                             @csrf
                             <a class="btn btn-danger btn-sm delete-confirm">
                             <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-trash"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 7l16 0" /><path d="M10 11l0 6" /><path d="M14 11l0 6" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
@@ -58,7 +58,7 @@
       <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
         <div class="modal-content">
           <div class="modal-header">
-            <h5 class="modal-title">Tambah Departemen</h5>
+            <h5 class="modal-title">Tambah prodi</h5>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
           </div>
           <div class="modal-body" class="edit">
@@ -69,14 +69,14 @@
                                   <!-- Download SVG icon from http://tabler-icons.io/i/user -->
                                   <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-id-badge-2"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 12h3v4h-3z" /><path d="M10 6h-6a1 1 0 0 0 -1 1v12a1 1 0 0 0 1 1h16a1 1 0 0 0 1 -1v-12a1 1 0 0 0 -1 -1h-6" /><path d="M10 3m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v3a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /><path d="M14 16h2" /><path d="M14 12h4" /></svg>
                                 </span>
-                                <input type="text" name="kode_dept" id="kode_dept" value="" class="form-control" placeholder="Kode_dept">
+                                <input type="text" name="kode_prodi" id="kode_prodi" value="" class="form-control" placeholder="Kode_prodi">
                               </div>
               <div class="input-icon mb-3">
                                 <span class="input-icon-addon">
                                   <!-- Download SVG icon from http://tabler-icons.io/i/user -->
                                   <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M12 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path></svg>
                                 </span>
-                                <input type="text" name="nama_dept" id="nama_dept" value="" class="form-control" placeholder="Name_dept">
+                                <input type="text" name="nama_prodi" id="nama_prodi" value="" class="form-control" placeholder="Name_prodi">
                               </div>
                   <div class="row">
                     <div class="col">
@@ -114,8 +114,8 @@
             $("#modal-tambahdata").modal("show");
         });
         $("#formdepartemen").submit(function(){
-          var kode_dept = $("#kode_dept").val();
-          var nama_dept = $("#nama_dept").val();
+          var kode_prodi = $("#kode_prodi").val();
+          var nama_prodi = $("#nama_prodi").val();
 
            if(kode_dept == ""){
             Swal.fire({
@@ -123,7 +123,7 @@
               title: "Oops...",
               text: "Something went wrong!",
             }).then((result)=>{
-              $("#kode_dept").focus();
+              $("#kode_prodi").focus();
             });
             return false;
           }else if(nama_dept == ""){
@@ -132,13 +132,13 @@
               title: "Oops...",
               text: "Something went wrong!",
             }).then((result)=>{
-              $("#nama_dept").focus();
+              $("#nama_prodit").focus();
             });
             return false;
           }
         });
         $(".edit").click(function(){
-            var kode_dept = $(this).attr('kode_dept');
+            var kode_dept = $(this).attr('kode_prodi');
             $.ajax({
               type : 'POST'
             , url: '/departemen/edit'

@@ -69,6 +69,9 @@ Route::post('/gethistory',[PresensiControllers::class,'gethistory']);
 Route::get('/izin',[PresensiControllers::class,'izin']);
 Route::get('/buatizin',[PresensiControllers::class,'buatizin']);
 Route::post('/presensi/storeizin',[PresensiControllers::class,'storeizin']);
+Route::post('/presensi/editizin', [PresensiControllers::class, 'editizin']);
+Route::post('/presensi/updateizin/{id}', [PresensiControllers::class, 'updateizin']);
+
 });
 
 Route::middleware(['auth:user'])->group(function(){
@@ -77,6 +80,7 @@ Route::middleware(['auth:user'])->group(function(){
 
     Route::get('/karyawan', [KaryawanControllers::class, 'index']);
     Route::post('/karyawan/store',[KaryawanControllers::class,'store']);
+    Route::get('/karyawan/create', [KaryawanControllers::class, 'create']);
     Route::post('/karyawan/edit',[KaryawanControllers::class,'edit']);
     Route::post('/karyawan/{nik}/update',[KaryawanControllers::class,'update']);
     Route::post('/karyawan/{nik}/delete',[KaryawanControllers::class,'delete']);

@@ -1,6 +1,6 @@
 @extends('layouts.presensi');
 @section('content')
-<div class="appHeader bg-primary text-light">
+<div class="appHeader">
     <div class="left"></div>
     <div class="pageTitle">Dashboard</div>
     <div class="right">
@@ -26,103 +26,14 @@
                 <img src="assets/img/sample/avatar/avatar1.jpg" alt="avatar" class="imaged w64 rounded">
                 @endif     
                 </div>
-                
-                
-                
                 <div id="user-info">
-                    <h2 id="user-name">{{ $d->nama }}</h2>
-                    <span id="user-role">{{ $d->jabatan }}</span>
+                    <h3 id="user-name">{{ $d->nama }}</h3>
+                    <span id="user-role">{{ $d->posisi }}</span>
                 </div>
             </div>
             @endforeach
-        </div>
-
-        <div class="section" id="menu-section">
-            <div class="card" style="margin-top:2rem">
-                <div class="card-body text-center">
-                    <div class="list-menu">
-                        <div class="item-menu text-center">
-                            <div class="menu-icon">
-                                <a href="" class="green" style="font-size: 40px;">
-                                    <ion-icon name="person-sharp"></ion-icon>
-                                </a>
-                            </div>
-                            <div class="menu-name">
-                                <span class="text-center">Profil</span>
-                            </div>
-                        </div>
-                        <div class="item-menu text-center">
-                            <div class="menu-icon">
-                                <a href="" class="danger" style="font-size: 40px;">
-                                    <ion-icon name="calendar-number"></ion-icon>
-                                </a>
-                            </div>
-                            <div class="menu-name">
-                                <span class="text-center">Cuti</span>
-                            </div>
-                        </div>
-                        <div class="item-menu text-center">
-                            <div class="menu-icon">
-                                <a href="" class="warning" style="font-size: 40px;">
-                                    <ion-icon name="document-text"></ion-icon>
-                                </a>
-                            </div>
-                            <div class="menu-name">
-                                <span class="text-center">Histori</span>
-                            </div>
-                        </div>
-                        <div class="item-menu text-center">
-                            <div class="menu-icon">
-                                <a href="" class="orange" style="font-size: 40px;">
-                                    <ion-icon name="location"></ion-icon>
-                                </a>
-                            </div>
-                            <div class="menu-name">
-                                Lokasi
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="section mt-2" id="presence-section">
-            <div class="todaypresence">
-                <div class="row">
-                    <div class="col-6">
-                        <div class="card gradasigreen">
-                            <div class="card-body">
-                                <div class="presencecontent">
-                                    <div class="iconpresence">
-                                        <ion-icon name="camera"></ion-icon>
-                                    </div>
-                                    <div class="presencedetail">
-                                        <h4 class="presencetitle">Masuk</h4>
-                                        <span>{{ $presensihariini != null ? $presensihariini->jam_in : 'Belum Absen' }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="card gradasired">
-                            <div class="card-body">
-                                <div class="presencecontent">
-                                    <div class="iconpresence">
-                                        <ion-icon name="camera"></ion-icon>
-                                    </div>
-                                    <div class="presencedetail">
-                                        <h4 class="presencetitle">Pulang</h4>
-                                        <span>{{ $presensihariini != null && $presensihariini->jam_out != null ? $presensihariini->jam_out : 'Belum Absen' }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
             <div id="rekappresensi">
-                <h3>Rekap Presensi Bulan {{ $namabulan[$bulanini] }} Tahun {{ $tahunini }}</h3>
+                <h3 class="warna-teks">Rekap Presensi Bulan {{ $namabulan[$bulanini] }} Tahun {{ $tahunini }}</h3>
                 <div class="row">
                     <div class="col-3">
                         <div class="card">
@@ -137,7 +48,7 @@
                     <div class="col-3">
                         <div class="card">
                             <div class="card-body text-center" style="padding : 16px 17px !important; line-height: 0.8rem">
-                            <span class="badge badge-danger" style="position: absolute; top:3px; right: 10px; font-size: 0,6rem;">{{ $rekapizin -> jmlizin }}</span>
+                            <span class="badge badge-danger" style="position: absolute; top:3px; right: 10px; font-size: 0,6rem;">{{ $rekapizin -> jml_cuti }}</span>
                         <ion-icon name="create-outline" style="font-size: 1.6rem;" class="text-primary mb-1"></ion-icon>
                         <br>
                         <span style="font-size: 0,8rem; font-weight:500">Izin</span>
@@ -147,7 +58,7 @@
                     <div class="col-3">
                         <div class="card">
                             <div class="card-body text-center" style="padding : 16px 17px !important; line-height: 0.8rem">
-                            <span class="badge badge-danger" style="position: absolute; top:3px; right: 10px; font-size: 0,6rem;">{{ $rekapizin -> jmlsakit }}</span>
+                            <span class="badge badge-danger" style="position: absolute; top:3px; right: 10px; font-size: 0,6rem;">{{ $rekapizin -> jml_izin }}</span>
                         <ion-icon name="medkit-outline" style="font-size: 1.6rem;" class="text-primary mb-1"></ion-icon>
                         <br>
                         <span style="font-size: 0,8rem; font-weight:500">Sakit</span>
@@ -164,6 +75,38 @@
                         </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+        <div class="section mt-2" id="presence-section">
+            <div class="todaypresence">
+                <div class="row">
+                    <div class="col-6">
+                            <div class="card-body card-mp">
+                                <div class="presencecontent">
+                                    <div class="iconpresence">
+                                        <ion-icon name="camera"></ion-icon>
+                                    </div>
+                                    <div class="presencedetail">
+                                        <h4 class="presencetitle">Masuk</h4>
+                                        <span>{{ $presensihariini != null ? $presensihariini->jam_in : 'Belum Absen' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                    <div class="col-6">
+                            <div class="card-body card-mp">
+                                <div class="presencecontent">
+                                    <div class="iconpresence">
+                                        <ion-icon name="camera"></ion-icon>
+                                    </div>
+                                    <div class="presencedetail">
+                                        <h4 class="presencetitle">Pulang</h4>
+                                        <span>{{ $presensihariini != null && $presensihariini->jam_out != null ? $presensihariini->jam_out : 'Belum Absen' }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                 </div>
             </div>
             <div class="presencetab mt-2">
@@ -187,7 +130,7 @@
                             @foreach ( $historibulanini as $d )
                             <li>
                                 <div class="item">
-                                    <div class="icon-box bg-primary">
+                                    <div class="icon-box ">
                                         <ion-icon name="image-outline" role="img" class="md hydrated"
                                             aria-label="image outline"></ion-icon>
                                     </div>
